@@ -1,0 +1,70 @@
+@font-face{font-family:"Bricolage";src:url(fonts/BricolageGrotesque.ttf) format("truetype");font-weight:200 800;font-display:swap}
+@font-face{font-family:"Instrument";src:url(fonts/InstrumentSans.ttf) format("truetype");font-weight:400 700;font-display:swap}
+:root{--paper:#fbf6ec;--paper2:#f3ecdf;--ink:#1d3a31;--muted:#5d6b63;--forest:#1c4a3c;--forest2:#163d31;--cream:#fbf1dc;--orange:#f0a24f;--rust:#a4501f;--line:#1d3a3120}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--paper);color:var(--ink);font:17px/1.6 "Instrument",system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+a{color:var(--rust);text-underline-offset:3px}
+a:hover{color:var(--ink)}
+h1,h2,h3{font-family:"Bricolage",system-ui,sans-serif;line-height:1.08;letter-spacing:-.02em;font-weight:700;margin:0}
+.wrap{max-width:1080px;margin:0 auto;padding:0 24px}
+.top{display:flex;align-items:center;justify-content:space-between;padding:20px 0;gap:16px}
+.brand{display:flex;align-items:center;gap:12px;color:inherit;text-decoration:none;font:700 20px "Bricolage",system-ui;letter-spacing:-.01em}
+.brand img{width:40px;height:40px;border-radius:10px;display:block}
+nav{display:flex;gap:20px;font-size:15px}
+nav a{color:inherit;text-decoration:none}
+nav a:hover{text-decoration:underline}
+/* Home */
+.hero{background:var(--forest);color:var(--cream)}
+.hero .top{color:var(--cream)}
+.hero nav a{color:var(--cream)}
+.heroGrid{display:grid;grid-template-columns:1.1fr .9fr;gap:48px;align-items:end;padding:48px 0 0}
+.hero h1{font-size:clamp(44px,6.4vw,76px);font-weight:800}
+.hero h1 em{font-style:normal;color:var(--orange)}
+.lede{font-size:20px;line-height:1.5;max-width:30em;margin:24px 0 0;color:#f2e8d3}
+.fine{font-size:15px;color:#cfd8cf;margin:28px 0 64px}
+.shot{display:block;width:100%;height:auto;border-radius:28px;outline:1px solid #0000001a;outline-offset:-1px}
+.heroShot{max-width:360px;justify-self:end;margin-bottom:-120px;border-radius:32px}
+.steps{padding:176px 0 40px}
+.steps h2{font-size:clamp(30px,4vw,44px);max-width:16em}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:64px;align-items:center;padding:56px 0;border-top:1px solid var(--line)}
+.row:first-of-type{border-top:0}
+.row .shot{max-width:320px;justify-self:center}
+.row:nth-of-type(even) .shot{order:-1}
+.num{font:600 14px "Instrument";letter-spacing:.08em;color:var(--rust)}
+.row h3{font-size:32px;margin:10px 0 14px}
+.row p{margin:0;max-width:28em;color:var(--muted)}
+.tag{display:inline-block;margin-left:8px;padding:2px 10px;border-radius:999px;background:var(--paper2);font:600 13px "Instrument";color:var(--ink);vertical-align:middle;letter-spacing:0}
+.facts{background:var(--paper2);padding:72px 0}
+.facts .cols{display:grid;grid-template-columns:repeat(2,1fr);gap:48px}
+.facts h2{font-size:28px;margin-bottom:12px}
+.facts p{margin:0 0 10px;color:var(--muted)}
+.facts table{border-collapse:collapse;width:100%;font-size:16px;font-variant-numeric:tabular-nums}
+.facts td{padding:10px 0;border-bottom:1px solid var(--line)}
+.facts td+td{text-align:right;color:var(--muted)}
+footer{padding:40px 0 56px;font-size:15px;color:var(--muted)}
+footer .wrap{display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-between}
+footer a{color:inherit}
+/* Text pages */
+.doc{max-width:720px;margin:0 auto;padding:24px 24px 80px}
+.doc .top{padding:0 0 40px}
+.doc h1{font-size:clamp(36px,5vw,52px);margin-bottom:12px}
+.doc h2{font-size:22px;margin:40px 0 8px;letter-spacing:-.01em}
+.doc p{margin:0 0 14px}
+.meta{color:var(--muted);font-size:15px;margin-bottom:8px}
+.lang{display:inline-block;margin-top:8px;font-size:15px}
+hr{border:0;border-top:1px solid var(--line);margin:64px 0}
+@media (max-width:760px){
+ .heroGrid{grid-template-columns:1fr;gap:40px;padding-top:24px}
+ .heroShot{justify-self:center;max-width:300px;margin-bottom:-96px}
+ .fine{margin-bottom:0}
+ .steps{padding-top:140px}
+ .row{grid-template-columns:1fr;gap:28px;padding:44px 0}
+ .row:nth-of-type(even) .shot{order:0}
+ .row .shot{max-width:280px}
+ .facts .cols{grid-template-columns:1fr}
+ nav{gap:14px;font-size:14px}
+ .brand{font-size:18px;gap:10px}
+ .brand img{width:34px;height:34px}
+}
+@media (max-width:400px){nav a[lang]{display:none}}
